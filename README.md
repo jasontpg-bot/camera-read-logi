@@ -39,6 +39,7 @@ If OCR confidence is low, the app prompts for verification or you can use **Manu
 | `camera.index` | USB camera index (0 = first camera) |
 | `camera.width` / `height` | Capture resolution |
 | `capture.roi` | `[x, y, width, height]` crop around the display (set via calibrate tool) |
+| `capture.auto_crop_digit` | Crop to largest ink blob inside ROI (ignores faint lines and tape) |
 | `ocr.min_confidence` | Below this, operator is asked to verify |
 | `ocr.allowed_chars` | Characters OCR may return (default: digits and decimal point) |
 | `ocr.display_type` | `handwritten`, `seven_segment`, or `auto` (see below) |
@@ -75,9 +76,11 @@ Downstream scripts can read `data/readings/latest_reading.json` or parse `data/r
 ## Tips for reliable OCR
 
 - Mount the camera fixed; avoid glare and reflections on the display.
-- Calibrate ROI tightly around the digits, not the whole panel.
+- Calibrate ROI tightly around the **main digits only** — exclude tape, labels, faint handwriting above the number, and background patterns.
 - Use consistent lighting; let auto-exposure settle (increase `camera.warmup_frames` if needed).
 - If the display uses unusual characters, adjust `ocr.allowed_chars`.
+- For marker-on-paper (handwritten digits), keep `ocr.display_type: handwritten` and crop ROI to just the large number.
+- Test without the camera: save a photo from the PC and run `test_image.bat path\to\photo.jpg` to tune ROI and display type.
 
 ## Manual commands
 
@@ -96,6 +99,7 @@ python -m src.main
 ├── run.bat                 # Operator launcher
 ├── calibrate_roi.bat       # ROI setup
 ├── list_cameras.bat        # Find camera index
+├── test_image.bat          # OCR test on a saved photo
 ├── config.yaml             # Settings
 ├── requirements.txt
 ├── calibrate_roi.py

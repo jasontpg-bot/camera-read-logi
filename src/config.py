@@ -24,6 +24,8 @@ class CameraConfig:
 class CaptureConfig:
     roi: Optional[list[int]] = None
     settle_seconds: float = 0.3
+    # Isolate the largest ink blob (main digit) inside the ROI; ignores faint lines and tape.
+    auto_crop_digit: bool = True
 
 
 @dataclass
@@ -112,6 +114,7 @@ def load_config(path: Optional[Path] = None) -> AppConfig:
         capture=CaptureConfig(
             roi=roi,
             settle_seconds=float(capture_raw.get("settle_seconds", 0.3)),
+            auto_crop_digit=bool(capture_raw.get("auto_crop_digit", True)),
         ),
         ocr=OcrConfig(
             min_confidence=float(ocr_raw.get("min_confidence", 0.4)),

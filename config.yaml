@@ -7,15 +7,17 @@ camera:
   # Resolution; set to null to use the camera default.
   width: 1920
   height: 1080
-  # Warm-up frames before capture (lets auto-exposure settle).
-  warmup_frames: 5
+  # Warm-up frames before capture (lets auto-exposure settle; increase if blurry).
+  warmup_frames: 8
 
 capture:
   # Region of interest on the captured image: [x, y, width, height] in pixels.
-  # Run with --calibrate to set this interactively from a live preview.
+  # Run calibrate_roi.bat to set this interactively from a live preview.
   roi: null
-  # Seconds to wait between warmup and capture.
-  settle_seconds: 0.3
+  # Seconds to wait between warmup and capture (increase if images are blurry).
+  settle_seconds: 0.5
+  # Crop to the largest dark blob inside ROI (isolates the main digit from lines/tape).
+  auto_crop_digit: true
 
 ocr:
   # Minimum OCR confidence (0-1) to accept a reading without manual review.
