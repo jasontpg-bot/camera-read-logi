@@ -1,0 +1,43 @@
+# Line-length readout capture configuration
+# Adjust these settings after installing on the operator PC.
+
+camera:
+  # USB camera index (0 = first camera). Use calibrate_camera.py to find the Logi camera.
+  index: 0
+  # Resolution; set to null to use the camera default.
+  width: 1920
+  height: 1080
+  # Warm-up frames before capture (lets auto-exposure settle; increase if blurry).
+  warmup_frames: 8
+
+capture:
+  # Region of interest on the captured image: [x, y, width, height] in pixels.
+  # Run calibrate_roi.bat to set this interactively from a live preview.
+  roi: null
+  # Seconds to wait between warmup and capture (increase if images are blurry).
+  settle_seconds: 0.5
+  # Crop to the largest dark blob inside ROI (isolates the main digit from lines/tape).
+  auto_crop_digit: true
+
+ocr:
+  # Minimum OCR confidence (0-1) to accept a reading without manual review.
+  min_confidence: 0.4
+  # Characters allowed in the extracted reading (regex character class body).
+  allowed_chars: "0-9."
+  # Optional suffix appended to stored reading (e.g. unit); leave empty if digits only.
+  unit_suffix: ""
+  # Display type: handwritten (marker on paper), seven_segment (LED/LCD), auto (try all)
+  display_type: handwritten
+
+storage:
+  # Root folder for images and readings (relative to this project folder).
+  data_dir: data
+  # Also write a single file other scripts can poll for the latest value.
+  latest_file: latest_reading.json
+  # Append every capture to this CSV for batch processing.
+  csv_file: readings.csv
+
+gui:
+  window_title: "Line Length Readout Capture"
+  capture_button_text: "Capture Reading"
+  show_preview_on_capture: true
