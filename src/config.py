@@ -31,6 +31,8 @@ class OcrConfig:
     min_confidence: float = 0.4
     allowed_chars: str = "0-9."
     unit_suffix: str = ""
+    # handwritten = marker/pen on paper; seven_segment = LED/LCD; auto = try all pipelines
+    display_type: str = "auto"
 
 
 @dataclass
@@ -115,6 +117,7 @@ def load_config(path: Optional[Path] = None) -> AppConfig:
             min_confidence=float(ocr_raw.get("min_confidence", 0.4)),
             allowed_chars=str(ocr_raw.get("allowed_chars", "0-9.")),
             unit_suffix=str(ocr_raw.get("unit_suffix", "")),
+            display_type=str(ocr_raw.get("display_type", "auto")),
         ),
         storage=StorageConfig(
             data_dir=str(storage_raw.get("data_dir", "data")),

@@ -41,7 +41,18 @@ If OCR confidence is low, the app prompts for verification or you can use **Manu
 | `capture.roi` | `[x, y, width, height]` crop around the display (set via calibrate tool) |
 | `ocr.min_confidence` | Below this, operator is asked to verify |
 | `ocr.allowed_chars` | Characters OCR may return (default: digits and decimal point) |
+| `ocr.display_type` | `handwritten`, `seven_segment`, or `auto` (see below) |
 | `storage.data_dir` | Where images and readings are stored |
+
+### Display types (`ocr.display_type`)
+
+| Value | Use when |
+|-------|----------|
+| `handwritten` | Marker or pen digits on paper/sign (like a test label taped to equipment) |
+| `seven_segment` | LED or LCD numeric display panels |
+| `auto` | Unknown — runs all pipelines and picks the best confidence |
+
+Default is `handwritten` for marker-on-paper setups. Switch to `seven_segment` when you move to a real digital readout panel.
 
 ## Output format (`latest_reading.json`)
 

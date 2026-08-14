@@ -5,7 +5,7 @@ from __future__ import annotations
 import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
-from typing import Callable, Optional
+from typing import Optional
 
 from PIL import Image, ImageTk
 

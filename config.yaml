@@ -24,6 +24,8 @@ ocr:
   allowed_chars: "0-9."
   # Optional suffix appended to stored reading (e.g. unit); leave empty if digits only.
   unit_suffix: ""
+  # Display type: handwritten (marker on paper), seven_segment (LED/LCD), auto (try all)
+  display_type: handwritten
 
 storage:
   # Root folder for images and readings (relative to this project folder).
