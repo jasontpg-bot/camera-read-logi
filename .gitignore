@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Captured data (stored locally on operator PCs)
+data/images/
+data/readings/
+
+# IDE
+.vscode/
+.idea/
+
+# EasyOCR model cache (downloaded on first run)
+.EasyOCR/
