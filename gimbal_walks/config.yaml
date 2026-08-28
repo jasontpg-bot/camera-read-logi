@@ -1,0 +1,26 @@
+# Gimbal Walk Tracker configuration
+
+# Weekly visit target range for leaders (used for compliance tracking)
+weekly_target:
+  min: 3
+  max: 4
+
+# Floor areas leaders should visit (edit or add via the app UI)
+areas:
+  - Assembly Line A
+  - Assembly Line B
+  - Packaging
+  - Quality Station
+  - Shipping Dock
+  - Maintenance Bay
+  - Break Room / Common Area
+
+# Leaders who perform gimbal walks (edit or add via the app UI)
+leaders:
+  - Leader 1
+  - Leader 2
+
+# SQLite database location (relative to project root)
+storage:
+  data_dir: gimbal_walks/data
+  database: visits.db

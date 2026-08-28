@@ -115,3 +115,42 @@ python -m src.main
 │   └── read_latest_reading.py
 └── data/                   # Created at runtime (not in git)
 ```
+
+## Gimbal Walk Tracker
+
+Separate web app for floor leaders to log **gimbal walks** (area visits), capture interaction notes, and review weekly compliance and visit analytics.
+
+### Features
+
+- **Log visits** — select leader, area, date, and notes about the interaction
+- **Weekly target** — configurable 3–4 visits per week with compliance status per leader
+- **Dashboard slides**
+  - Visits per week (bar chart)
+  - Total visits per area (bar chart)
+  - Weekly compliance table by leader
+- **Manage areas and leaders** — add floor areas and leader names in the UI or via `gimbal_walks/config.yaml`
+
+### Quick start
+
+```bat
+run_gimbal_walks.bat
+```
+
+On Linux/macOS:
+
+```bash
+./run_gimbal_walks.sh
+```
+
+The app opens in your browser (default Streamlit port 8501).
+
+### Configuration (`gimbal_walks/config.yaml`)
+
+| Setting | Purpose |
+|--------|---------|
+| `weekly_target.min` / `max` | Required visits per leader per week |
+| `areas` | Initial list of floor areas (editable in app) |
+| `leaders` | Initial list of leaders (editable in app) |
+| `storage.data_dir` | Where the SQLite database is stored |
+
+Visit data is stored in `gimbal_walks/data/visits.db`.
