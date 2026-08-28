@@ -7,13 +7,22 @@ weekly_target:
 
 # Floor areas leaders should visit (edit or add via the app UI)
 areas:
-  - Assembly Line A
-  - Assembly Line B
-  - Packaging
-  - Quality Station
-  - Shipping Dock
-  - Maintenance Bay
-  - Break Room / Common Area
+  - Resonator
+  - ACE
+  - FI / Quality
+  - Inventory
+  - Shipping
+  - Machine Shop
+  - Grinding
+  - Sensor
+  - Hybrid
+  - Assembly
+  - TI / Array
+  - Cal
+  - Supply Chain / Fin
+  - Engineering
+  - PEAK
+  - Maintenance
 
 # Leaders who perform gimbal walks (edit or add via the app UI)
 leaders:

@@ -85,17 +85,12 @@ class Database:
       )
 
   def seed_if_empty(self, areas: list[str], leaders: list[str]) -> None:
+    """Insert config areas/leaders that are not already in the database."""
     with self._connect() as conn:
-      area_count = conn.execute("SELECT COUNT(*) FROM areas").fetchone()[0]
-      leader_count = conn.execute("SELECT COUNT(*) FROM leaders").fetchone()[0]
-
-      if area_count == 0:
-        for name in areas:
-          conn.execute("INSERT OR IGNORE INTO areas (name) VALUES (?)", (name,))
-
-      if leader_count == 0:
-        for name in leaders:
-          conn.execute("INSERT OR IGNORE INTO leaders (name) VALUES (?)", (name,))
+      for name in areas:
+        conn.execute("INSERT OR IGNORE INTO areas (name) VALUES (?)", (name,))
+      for name in leaders:
+        conn.execute("INSERT OR IGNORE INTO leaders (name) VALUES (?)", (name,))
 
   def list_areas(self, active_only: bool = True) -> list[Area]:
     query = "SELECT id, name, active FROM areas"
