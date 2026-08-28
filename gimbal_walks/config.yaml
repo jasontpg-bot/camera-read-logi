@@ -1,0 +1,40 @@
+# Gimbal Walk Tracker configuration
+
+# Weekly visit target range for leaders (used for compliance tracking)
+weekly_target:
+  min: 3
+  max: 4
+
+# Floor areas leaders should visit (edit or add via the app UI)
+areas:
+  - Resonator
+  - ACE
+  - FI / Quality
+  - Inventory
+  - Shipping
+  - Machine Shop
+  - Grinding
+  - Sensor
+  - Hybrid
+  - Assembly
+  - TI / Array
+  - Cal
+  - Supply Chain / Fin
+  - Engineering
+  - PEAK
+  - Maintenance
+
+# Leaders who perform gimbal walks (edit or add via the app UI)
+leaders:
+  - Jason
+  - Jared
+  - Dino
+  - Brian
+  - Dillon
+  - Kevin
+  - MAC
+
+# SQLite database location (relative to project root)
+storage:
+  data_dir: gimbal_walks/data
+  database: visits.db

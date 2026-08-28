@@ -4,11 +4,13 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+.venv_gimbal/
 .env
 
 # Captured data (stored locally on operator PCs)
 data/images/
 data/readings/
+gimbal_walks/data/
 
 # IDE
 .vscode/
