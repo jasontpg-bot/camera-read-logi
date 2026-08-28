@@ -26,8 +26,13 @@ areas:
 
 # Leaders who perform gimbal walks (edit or add via the app UI)
 leaders:
-  - Leader 1
-  - Leader 2
+  - Jason
+  - Jared
+  - Dino
+  - Brian
+  - Dillon
+  - Kevin
+  - MAC
 
 # SQLite database location (relative to project root)
 storage:
